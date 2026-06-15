@@ -25,6 +25,7 @@ class StudentRepo():
         params = [id, name, age, course, email]
         with db_conn.conn.cursor(dictionary=True) as cursor:
             cursor.execute(query, params)
+            db_conn.conn.commit()
             return cursor.lastrowid
 
 
@@ -42,12 +43,14 @@ class StudentRepo():
 
         with db_conn.conn.cursor(dictionary=True) as cursor:
             cursor.execute(query, params)
+            db_conn.conn.commit()
             return cursor.rowcount > 0
 
 
     def delete_student(self, student_id: int):
         with db_conn.conn.cursor() as cursor:
             cursor.execute("DELETE FROM students WHERE id = %s", (student_id,))
+            db_conn.conn.commit()
             return cursor.rowcount > 0
 
     def get_all_students(self):
@@ -62,8 +65,8 @@ class StudentRepo():
 
     def count_all_students(self):
         with db_conn.conn.cursor(dictionary=True) as cursor:
-            cursor.execute("SELECT COUNT(*) FROM students")
-            return cursor.fetchone()
+            cursor.execute("SELECT COUNT(*) AS number_of_students FROM students")
+            return cursor.fetchone()["number_of_students"]
 
     
 students_manager = StudentRepo()

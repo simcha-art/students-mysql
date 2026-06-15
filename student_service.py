@@ -22,6 +22,14 @@ def get_all_students():
     logger.info("getting all students completed")
     return students
 
+@router.get("/number_of_students")
+def count_all_students():
+    logger.info("start counting all students...")
+    result = students_manager.count_all_students()
+    if not result:
+        logger.warning("no students in the database")
+    logger.info("count all students completed")
+    return {"number_of_students": result}
 
 @router.get("/{student_id}")
 def get_student_by_id(student_id: int):
@@ -37,9 +45,12 @@ def get_student_by_id(student_id: int):
 @router.post("", status_code=201)
 def add_student(data: dict):
     logger.info(f"start adding new student...")
+    for key in data.keys():
+        if key not in ("id", "name", "email", "course", "age", "status"):
+            raise HTTPException(422, f"feild {key} is not valid")
     new_id = students_manager.create_student(data)
     logger.info(f"student {new_id} created successfully")
-    return f"student {new_id} created successfully"
+    return f"student {data.get("id")} created successfully"
 
 
 @router.put("/{student_id}")
@@ -68,11 +79,3 @@ def delete_student(student_id: int):
     return f"student {student_id} deleted successfully"
 
 
-@router.get("/number_of_students")
-def count_all_students():
-    logger.info("start counting all students...")
-    result = students_manager.count_all_students()
-    if not result:
-        logger.warning("no students in the database")
-    logger.info("count all students completed")
-    return {"number_of_students": result}
