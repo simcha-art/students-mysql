@@ -52,4 +52,4 @@ class DB():
             if cursor.warning_count == 0:
                 logger.warning("created a new table: students")
             
-db = DB()
+db_conn = DB()
