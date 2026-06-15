@@ -1,4 +1,5 @@
 import mysql.connector
+from logs.logger_config import logger
 
 class DB():
     def __init__(self):
@@ -8,6 +9,7 @@ class DB():
         self.create_table()
 
     def connection(self):
+        logger.info("initial connection to docker container...")
         return mysql.connector.connect(
             host = "localhost",
             user = "root",
@@ -19,6 +21,7 @@ class DB():
     @property
     def conn(self):
         if not self._conn.is_connected():
+            logger.info("reconnect to docker container...")
             self._conn = self.connection()
         return self._conn
 
@@ -27,7 +30,11 @@ class DB():
     def connect_to_db(self):
         with self.conn.cursor() as cursor:
             cursor.execute("CREATE DATABASE IF NOT EXISTS students_db")
+            if cursor.warning_count == 0:
+                logger.warning("created a new database: students_db")
             cursor.execute("USE students_db")
+            logger.info("connected to DB:  students_db")
+
 
     def create_table(self):
         with self.conn.cursor() as cursor:
@@ -42,5 +49,7 @@ class DB():
             )
             """
             cursor.execute(query)
+            if cursor.warning_count == 0:
+                logger.warning("created a new table: students")
             
 db = DB()
