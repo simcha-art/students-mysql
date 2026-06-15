@@ -5,7 +5,7 @@
 # |delete stuednt      | מחיקת תלמיד מהמערכת         |delete("/students/{student_id}") |
 # |get_all_students    | קריאה של כל התלמידים במערכת |get("/students")                 |
 # |get_student_by_id   | קריאה של תלמיד ספציפי       |get("/students/{student_id}")     |
-# |count_all_students  | המספר של כל התלמידים במערכת |get("/reports/number_of_students) |
+# |count_all_students  | המספר של כל התלמידים במערכת |get("/students/number_of_students) |
 
 from db import db_conn
 
@@ -67,3 +67,4 @@ class StudentRepo():
 
     
 students_manager = StudentRepo()
+
